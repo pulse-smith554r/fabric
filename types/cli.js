@@ -2,7 +2,10 @@
 
 const blessed = require('blessed');
 
-const Fabric = require('./fabric');
+// Core
+const Fabric = require('../lib/fabric');
+
+// Types
 const Key = require('./key');
 const State = require('./state');
 const Swarm = require('./swarm');
