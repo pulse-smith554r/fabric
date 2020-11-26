@@ -18,6 +18,7 @@ const { Command } = require('commander');
 // Fabric Types
 const CLI = require('../types/cli');
 const Peer = require('../types/peer');
+const Entity = require('../types/entity');
 const Wallet = require('../types/wallet');
 const Environment = require('../types/environment');
 
@@ -51,7 +52,6 @@ const settings = {
 
 // Define Main Program
 async function main () {
-
   if (!environment.walletExists()) {
     seed = await wallet._createSeed();
   } else {
@@ -61,9 +61,11 @@ async function main () {
   const COMMANDS = {
     'START': async function OP_START () {
       const peer = new Peer();
+
       peer.on('ready', () => {
-        console.log('peer ready');
+        console.log('[FABRIC:CLI]', 'Peer ready!');
       });
+
       await peer.start();
     },
     'CHAT': async function OP_CHAT () {
